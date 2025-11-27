@@ -1,0 +1,7 @@
+name = "AquaCropWrapper"
+uuid = "8450b6fb-fc29-4ef0-8bad-06dff3023829"
+authors = ["vcantarella <vcantarella@gmail.com>"]
+version = "0.1.0"
+
+[deps]
+BinaryBuilder = "12aac903-9f7c-5d81-afc2-d9565ea332ae"
