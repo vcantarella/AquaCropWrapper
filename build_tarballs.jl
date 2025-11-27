@@ -6,15 +6,18 @@ version = v"7.2.0" # Corresponds to AquaCrop v7.2
 # Collection of sources required to build libaquacrop
 sources = [
     GitSource("https://github.com/KUL-RSDA/AquaCrop.git", "ce00f98b106558e9c319807c6fb9d366b494e5cc"), # Tag v7.2
-    DirectorySource(joinpath(@__DIR__, "patches")) # Our local Makefile and ac_juliabridge.f90
+    FileSource("https://raw.githubusercontent.com/vcantarella/AquaCropWrapper/6ffab46ba6186487ce0acfc36b0af4168ec5091e/patches/src/Makefile", 
+               "706208e88368a933d50b8389032378cf5eaec668ee1dc3748b5b2a6b96538094"),
+    FileSource("https://raw.githubusercontent.com/vcantarella/AquaCropWrapper/6ffab46ba6186487ce0acfc36b0af4168ec5091e/patches/src/ac_juliabridge.f90",
+               "b972c258d3187dc916fd2f67fadb323e14460e0fc4d577a00f2f2535e93f904e")
 ]
 
 # Bash recipe for building across all platforms
 script = """
 cd \${WORKSPACE}/srcdir/AquaCrop/src
-# Copy our modified Makefile and ac_juliabridge.f90
-cp \${WORKSPACE}/srcdir/destdir_2/src/Makefile .
-cp \${WORKSPACE}/srcdir/destdir_2/src/ac_juliabridge.f90 .
+# Copy our modified Makefile and ac_juliabridge.f90 from the root of the srcdir
+cp \${WORKSPACE}/srcdir/Makefile .
+cp \${WORKSPACE}/srcdir/ac_juliabridge.f90 .
 make lib
 # Move the compiled library to the location BinaryBuilder expects
 mv libaquacrop.\${dlext} \${libdir}/libaquacrop.\${dlext}

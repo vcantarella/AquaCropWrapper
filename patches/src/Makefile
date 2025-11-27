@@ -31,7 +31,7 @@ ifeq ($(findstring gfortran, $(FC)), gfortran)
                        -fcheck=all -fbacktrace -std=f2008
         else
             # For production
-            FCFLAGS += -O2 -march=native -funroll-loops
+            FCFLAGS += -O2 -funroll-loops
         endif
     endif
 else ifeq ($(FC), ifort)
